@@ -690,7 +690,6 @@ function initV5(){
     const brs = m.brs||0, trs = m.trs||0, bc = m.bc||0;
     const last = a => (a&&a.length) ? a[a.length-1] : null;
     const bp = last(x.buy_pct), sp = last(x.sell_pct);
-    const rec = last(x.pos_rec), conf = last(x.pos_conf);
     const a20 = (V.a20 && V.a20.by_code && V.a20.by_code[m.code]) || null;
     const a20Cur = a20 ? Math.round(((a20.pos20 && a20.pos20.current_weight) || 0) * 100) : null;
     const a20Plan = (a20 && a20.buy_point && a20.pos20 && a20.pos20.pending)
@@ -714,7 +713,7 @@ function initV5(){
       <div class="v5-comp-line"><span>底</span><div class="v5-comp-track"><i style="width:${clamp(brs,0,100)}%;background:#156082"></i><em style="left:75%"></em><em style="left:85%"></em></div><b>${brs.toFixed(1)}</b></div>
       <div class="v5-comp-line"><span>顶</span><div class="v5-comp-track"><i style="width:${clamp(trs,0,100)}%;background:#c00000"></i><em style="left:60%"></em><em style="left:70%"></em></div><b>${trs.toFixed(1)}</b></div>
       <div class="v5-kv"><span>BC</span><b>${bc.toFixed(0)}</b><span>买分位</span><b>${bp==null?'—':bp.toFixed(0)+'%'}</b><span>卖分位</span><b>${sp==null?'—':sp.toFixed(0)+'%'}</b></div>
-      <div class="v5-kv"><span>v5置信仓位</span><b>${pct(rec)}</b><span>观察仓</span><b>${pct(conf)}</b><span>顶部风险</span><b>${m.top_risk_count||0}/4</b></div>
+      <div class="v5-kv"><span>顶部风险</span><b>${m.top_risk_count||0}/4</b></div>
       <div class="v5-badges">${badges}</div>
       <div class="v5-trig">${trig}</div>
     </div>`;
@@ -723,7 +722,7 @@ function initV5(){
   $('v5Meta').textContent = `数据截止 ${V.meta.date||'—'} ｜ 生成 ${V.meta.generated||'—'}`;
   $('v5Legend').innerHTML = [
     ['#1f2329','价格'],['#156082','BRS'],['#c00000','TRS'],
-    ['#e07b00','推荐仓位'],['#2e7d32','观察仓位'],['#9aa0a6','底仓'],
+    ['#e07b00','v5推荐仓位'],['#2e7d32','v5观察仓位'],['#9aa0a6','v5底仓'],
     ['#1a8f3c','买点'],['#c00000','卖点']
   ].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
 
